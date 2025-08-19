@@ -51,11 +51,12 @@ class DistrictCard extends StatelessWidget {
             child: Row(
               children: [
                 // Avatar on the left
-                CircleAvatar(
-                  radius: 26,
-                  backgroundColor: district.color.withOpacity(0.2),
-                  child: Icon(district.icon, color: district.color, size: 30),
+                Image.asset(
+                  "assets/images/" + district.icon + ".jpg",
+                  height: 70,
+                  width: 70,
                 ),
+
                 const SizedBox(width: 12),
 
                 // Text in the middle

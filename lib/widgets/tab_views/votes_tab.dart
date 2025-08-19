@@ -8,7 +8,7 @@ class VotesTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final votes = controller.allVotes;
+    final votes = controller.allVotes.reversed.toList();
 
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -64,7 +64,9 @@ class VotesTab extends StatelessWidget {
             IconButton(
               style: IconButton.styleFrom(padding: EdgeInsets.all(4)),
               onPressed: () async {
-                await controller.deleteVote(index);
+                // Convert UI index → actual index in Hive
+                final realIndex = votes.length - 1 - index;
+                await controller.deleteVote(realIndex);
               },
               icon: Image.asset(
                 "assets/images/delete_vote.png",

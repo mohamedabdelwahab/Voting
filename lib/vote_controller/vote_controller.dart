@@ -31,9 +31,11 @@ class VoteController extends ChangeNotifier {
 
   Future<void> init() async {
     _box = await Hive.openBox<Vote>(_storageKey);
-    _lastVoteId =
-        (await Hive.box('settings').get(_voteIdKey, defaultValue: 0)) as int;
-    notifyListeners();
+
+    final settingsBox = Hive.box<dynamic>('settings');
+    _lastVoteId = settingsBox.get(_voteIdKey, defaultValue: 0) as int;
+
+    notifyListeners(); // Notify listeners after initialization
   }
 
   List<Vote> get allVotes => _box?.values.toList() ?? [];
@@ -47,10 +49,12 @@ class VoteController extends ChangeNotifier {
   int get validVotes => totalVotes - invalidVotes;
 
   Map<String, int> get candidateVoteCounts {
-    final counts = <String, int>{};
+    final counts = {for (var c in candidates) c.id: 0};
+
     for (final v in allVotes.where((v) => !v.isInvalid)) {
       counts[v.candidateId] = (counts[v.candidateId] ?? 0) + 1;
     }
+
     return counts;
   }
 

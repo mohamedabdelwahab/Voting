@@ -6,7 +6,7 @@ class District {
   final String name;
   final int seats;
   final Color color;
-  final IconData icon;
+  final String icon;
   final List<Candidate> candidates;
 
   District({
@@ -22,62 +22,57 @@ class District {
     return [
       District(
         identifier: "1",
-        name: "الإسكندرية",
-        seats: 3,
+        name: "الغربية",
+        seats: 1,
         color: Colors.blue,
-        icon: Icons.location_city,
+        icon: "grabia",
         candidates: [
-          Candidate(id: '1', name: 'محمد محروس'),
-          Candidate(id: '2', name: 'إلهام عبد البدع'),
-          Candidate(id: '3', name: 'أحمد فؤاد'),
+          Candidate(id: '1', name: 'مجدي البري'),
+          Candidate(id: '2', name: 'الجعبري'),
         ],
       ),
       District(
         identifier: "2",
-        name: "أسوان",
-        seats: 3,
+        name: "بني سويف",
+        seats: 1,
         color: Colors.indigo,
-        icon: Icons.star,
+        icon: "benisweif",
         candidates: [
-          Candidate(id: '4', name: 'مريم علي'),
-          Candidate(id: '5', name: 'سيف الدين'),
-          Candidate(id: '6', name: 'نور الهدى'),
+          Candidate(id: '4', name: 'دكتور هشام مجدي'),
+          Candidate(id: '5', name: 'علي فايز الفرجاني'),
         ],
       ),
       District(
         identifier: "3",
-        name: "سوهاج",
-        seats: 3,
+        name: "الوادي الجديد",
+        seats: 1,
         color: Colors.red,
-        icon: Icons.flag,
+        icon: "new_vallyey",
         candidates: [
-          Candidate(id: '7', name: 'شادي محمود'),
-          Candidate(id: '8', name: 'إسراء حسن'),
-          Candidate(id: '9', name: 'عمر يوسف'),
+          Candidate(id: '7', name: 'عبدالحكم جبالي'),
+          Candidate(id: '8', name: 'خيري طليب'),
         ],
       ),
       District(
         identifier: "4",
-        name: "قنا",
-        seats: 3,
+        name: "الاقصر",
+        seats: 1,
         color: Colors.orange,
-        icon: Icons.account_balance,
+        icon: "luxor",
         candidates: [
-          Candidate(id: '10', name: 'طارق علي'),
-          Candidate(id: '11', name: 'منى خالد'),
-          Candidate(id: '12', name: 'يوسف إبراهيم'),
+          Candidate(id: '10', name: 'الشيخ الضبعاوي'),
+          Candidate(id: '11', name: 'العمدة محمد يسين'),
         ],
       ),
       District(
         identifier: "5",
-        name: "الفيوم",
-        seats: 3,
+        name: "الاسماعيلية",
+        seats: 1,
         color: Colors.green,
-        icon: Icons.landscape,
+        icon: "ismailia",
         candidates: [
-          Candidate(id: '13', name: 'ليلى محمود'),
-          Candidate(id: '14', name: 'عبدالله حسين'),
-          Candidate(id: '15', name: 'سارة أحمد'),
+          Candidate(id: '13', name: 'مجدي زايد'),
+          Candidate(id: '14', name: 'محمد غنام'),
         ],
       ),
     ];

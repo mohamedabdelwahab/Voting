@@ -43,39 +43,42 @@ class _VotingScreenState extends State<VotingScreen>
       builder: (context, _) {
         return Scaffold(
           backgroundColor: const Color(0xFFF3F6FB),
-          body: Column(
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  // Header with gradient
-                  _buildHeader(),
-
-                  // Floating Stats Row
-                  Positioned(
-                    left: 12,
-                    right: 12,
-                    bottom: -40,
-                    child: _buildStatsRow(),
-                  ),
-                ],
-              ),
-
-              const SizedBox(height: 45),
-              const SizedBox(height: 8),
-              _buildTabBar(),
-              const SizedBox(height: 8),
-              Expanded(
-                child: TabBarView(
-                  controller: tabController,
+          body: SafeArea(
+            // 👈 applied here once
+            child: Column(
+              children: [
+                Stack(
+                  clipBehavior: Clip.none,
                   children: [
-                    EntryTab(controller: controller),
-                    VotesTab(controller: controller),
-                    ResultsTab(controller: controller),
+                    // Header with gradient
+                    _buildHeader(),
+
+                    // Floating Stats Row
+                    Positioned(
+                      left: 12,
+                      right: 12,
+                      bottom: -40,
+                      child: _buildStatsRow(),
+                    ),
                   ],
                 ),
-              ),
-            ],
+
+                const SizedBox(height: 45),
+                const SizedBox(height: 8),
+                _buildTabBar(),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: TabBarView(
+                    controller: tabController,
+                    children: [
+                      EntryTab(controller: controller),
+                      VotesTab(controller: controller),
+                      ResultsTab(controller: controller),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         );
       },
@@ -84,7 +87,7 @@ class _VotingScreenState extends State<VotingScreen>
 
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.only(top: 40, right: 10, left: 10, bottom: 60),
+      padding: const EdgeInsets.only(top: 10, right: 10, left: 10, bottom: 60),
       width: double.infinity,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -107,9 +110,9 @@ class _VotingScreenState extends State<VotingScreen>
             child: Row(
               children: [
                 Image.asset(
-                  "assets/images/home_voting.png",
-                  height: 62,
-                  width: 62,
+                  "assets/images/" + widget.district.icon + ".jpg",
+                  height: 70,
+                  width: 70,
                 ),
                 const SizedBox(width: 10),
                 Expanded(

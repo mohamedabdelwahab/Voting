@@ -27,6 +27,7 @@ void main() async {
       'votes',
     ); // Delete the votes box for new builds
   }
+  await Hive.openBox<dynamic>('settings');
 
   await Hive.openBox<Vote>('votes'); // Open the votes box
   runApp(MyApp());

@@ -89,7 +89,18 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
             child: Material(
               color: Colors.transparent,
               child: InkWell(
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder:
+                          (_) => const Directionality(
+                            textDirection: TextDirection.rtl,
+                            child: DistrictSelectionScreen(),
+                          ),
+                    ),
+                  );
+                },
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 29),
@@ -190,19 +201,19 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         StatCard(
-          value: "27/7",
+          value: "27/8",
           label: "متاح",
           color: const Color.fromARGB(255, 136, 11, 220),
           image: "assets/images/available_seats.png",
         ),
         StatCard(
-          value: "∞",
+          value: "10",
           label: "مرشح",
           color: const Color.fromARGB(255, 0, 117, 255),
           image: "assets/images/candidate.png",
         ),
         StatCard(
-          value: "27",
+          value: "5",
           label: "محافظة",
           color: const Color.fromARGB(255, 14, 174, 0),
           image: "assets/images/government_maps.png",

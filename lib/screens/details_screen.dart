@@ -30,7 +30,11 @@ class DetailsScreen extends StatelessWidget {
                   CircleAvatar(
                     radius: 40,
                     backgroundColor: district.color.withOpacity(0.2),
-                    child: Icon(district.icon, color: district.color, size: 40),
+                    child: Image.asset(
+                      "assets/images/" + district.icon + ".jpg",
+                      height: 40,
+                      width: 40,
+                    ),
                   ),
                   const SizedBox(height: 16),
                   Text(
