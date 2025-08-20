@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:voting/widgets/gradient_text.dart';
 import '../models/candidate.dart';
+
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CandidateCard extends StatelessWidget {
   const CandidateCard({
     super.key,
     required this.candidate,
+    required this.votes,
     required this.onAdd,
     required this.onRemove,
-    required this.votes,
   });
 
   final Candidate candidate;
@@ -20,153 +22,150 @@ class CandidateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      margin: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.grey.shade300),
         boxShadow: const [
           BoxShadow(
             color: Color(0x14000000),
-            blurRadius: 8,
+            blurRadius: 6,
             offset: Offset(0, 3),
           ),
         ],
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const SizedBox(height: 12),
+          // Header (avatar + index only)
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Image.asset(
-              "assets/images/man_candidate.png",
-              height: 40,
-              width: 40,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: GradientText(
-              gradient: LinearGradient(
-                colors: [
-                  const Color.fromARGB(255, 150, 23, 250),
-                  const Color.fromARGB(255, 36, 91, 251),
-                ],
-              ),
-              text: candidate.name,
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontWeight: FontWeight.w700,
-                fontSize: 18,
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: GradientText(
-              gradient: LinearGradient(
-                colors: [
-                  const Color.fromARGB(255, 150, 23, 250),
-                  const Color.fromARGB(255, 36, 91, 251),
-                ],
-              ),
-              text: '$votes', // ✅ use controller-provided value
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontWeight: FontWeight.w700,
-                fontSize: 18,
-              ),
-            ),
-          ),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Text(
-              'صوت',
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontSize: 15,
-                fontWeight: FontWeight.w500,
-                color: const Color.fromARGB(255, 69, 69, 69),
-              ),
-            ),
-          ),
-          const Spacer(),
-          // Action buttons
-          IntrinsicHeight(
+            padding: const EdgeInsets.all(12.0),
             child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                // Add vote
-                Expanded(
-                  child: Container(
-                    decoration: const BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          Color.fromARGB(255, 150, 23, 250),
-                          Color.fromARGB(255, 36, 91, 251),
-                        ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                      ),
-                      borderRadius: BorderRadius.only(
-                        bottomRight: Radius.circular(20),
-                      ),
-                    ),
-                    child: Material(
-                      color: Colors.transparent, // important for ripple
-                      borderRadius: const BorderRadius.only(
-                        bottomRight: Radius.circular(20),
-                      ),
-                      child: InkWell(
-                        borderRadius: const BorderRadius.only(
-                          bottomRight: Radius.circular(20),
-                        ),
-                        onTap: onAdd,
-                        child: Center(
-                          child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 12),
-                            child: Text(
-                              'تصويت',
-                              style: GoogleFonts.ibmPlexSansArabic(
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                                fontSize: 14,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                Text(
+                  "${candidate.id}#",
+                  style: GoogleFonts.ibmPlexSansArabic(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: Colors.black87,
                   ),
                 ),
-
-                // Remove vote
-                Expanded(
-                  child: Material(
-                    color: const Color.fromARGB(255, 153, 4, 4),
-                    borderRadius: const BorderRadius.only(
-                      bottomLeft: Radius.circular(20),
-                    ),
-                    child: InkWell(
-                      borderRadius: const BorderRadius.only(
-                        bottomLeft: Radius.circular(20),
-                      ),
-                      onTap: onRemove,
-                      child: Center(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 12),
-                          child: Text(
-                            'حذف صوت',
-                            style: GoogleFonts.ibmPlexSansArabic(
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                              fontSize: 13,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
+                SizedBox(width: 8),
+                const CircleAvatar(
+                  radius: 20,
+                  backgroundImage: AssetImage(
+                    "assets/images/man_candidate.png",
                   ),
                 ),
               ],
+            ),
+          ),
+
+          // Candidate name
+          Text(
+            candidate.name,
+            style: GoogleFonts.ibmPlexSansArabic(
+              fontWeight: FontWeight.w700,
+              fontSize: 18,
+              color: Colors.blue[800],
+            ),
+          ),
+
+          const SizedBox(height: 4),
+
+          // Nickname
+          Text(
+            'شهرته: ${candidate.name}',
+            style: GoogleFonts.ibmPlexSansArabic(
+              fontWeight: FontWeight.w500,
+              fontSize: 14,
+              color: Colors.blue[600],
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          // Votes Circle with minimum size constraint
+          ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: 100,
+              minHeight: 100,
+              maxWidth: 140,
+              maxHeight: 140,
+            ),
+            child: InkWell(
+              onTap: onAdd,
+              borderRadius: BorderRadius.circular(100),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    colors: [
+                      Color.fromARGB(255, 150, 23, 250),
+                      Color.fromARGB(255, 36, 91, 251),
+                    ],
+                  ),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      "$votes",
+                      style: GoogleFonts.ibmPlexSansArabic(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 28,
+                        color: Colors.white,
+                      ),
+                    ),
+                    Text(
+                      "صوت",
+                      style: GoogleFonts.ibmPlexSansArabic(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Delete button
+          SizedBox(
+            width: double.infinity,
+            child: Material(
+              color: const Color(0xFFB00020),
+              borderRadius: const BorderRadius.only(
+                bottomLeft: Radius.circular(18),
+                bottomRight: Radius.circular(18),
+              ),
+              child: InkWell(
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(18),
+                  bottomRight: Radius.circular(18),
+                ),
+                onTap: onRemove,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  child: Center(
+                    child: Text(
+                      "حذف صوت",
+                      style: GoogleFonts.ibmPlexSansArabic(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 15,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
         ],

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:voting/vote_controller/vote_controller.dart';
+import 'package:voting/widgets/tab_views/confirm_dialog.dart';
+import 'package:voting/widgets/tab_views/toasts.dart';
 
 class VotesTab extends StatelessWidget {
   const VotesTab({super.key, required this.controller});
@@ -52,7 +54,7 @@ class VotesTab extends StatelessWidget {
               ),
             ),
             leading: Text(
-              "${vote.id}#",
+              "${vote.id}",
               style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
@@ -63,10 +65,27 @@ class VotesTab extends StatelessWidget {
             // Delete button
             IconButton(
               style: IconButton.styleFrom(padding: EdgeInsets.all(4)),
-              onPressed: () async {
-                // Convert UI index → actual index in Hive
-                final realIndex = votes.length - 1 - index;
-                await controller.deleteVote(realIndex);
+              onPressed: () {
+                ConfirmDialog.show(
+                  context,
+                  message:
+                      isInvalid
+                          ? 'هل انت متأكد من حذف صوت باطل ؟'
+                          : 'هل انت متأكد من حذف صوت من المرشح "${controller.nameFor(vote.candidateId)}" ؟',
+                  confirmText: 'حذف الصوت',
+                  onConfirm: () async {
+                    // Convert UI index → actual index in Hive
+                    final realIndex = votes.length - 1 - index;
+                    await controller.deleteVote(realIndex);
+
+                    final toastMessage =
+                        isInvalid
+                            ? 'تم حذف صوت باطل'
+                            : 'تم حذف صوت من المرشح "${controller.nameFor(vote.candidateId)}"';
+
+                    AppToast.error(context, toastMessage);
+                  },
+                );
               },
               icon: Image.asset(
                 "assets/images/delete_vote.png",

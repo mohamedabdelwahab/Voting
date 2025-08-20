@@ -9,6 +9,12 @@ import 'package:voting/models/vote_models.dart';
 enum SaveEvent { idle, saving, success, failure }
 
 class VoteController extends ChangeNotifier {
+  late final String _votersCountKey;
+  int _totalRegisteredVoters = 0;
+
+  // Add getter
+  int get totalRegisteredVoters => _totalRegisteredVoters;
+
   late final String _storageKey;
   late final String _voteIdKey;
   final int seats;
@@ -20,14 +26,20 @@ class VoteController extends ChangeNotifier {
   SaveEvent get saveState => _saveState;
   bool get isSaving => _saveState == SaveEvent.saving;
 
-  int _lastVoteId = 0; // Track the last used vote ID
+  int _lastVoteId = 0;
 
   VoteController(District district)
     : seats = district.seats,
       candidates = district.candidates,
       _byId = {for (final c in district.candidates) c.id: c},
       _storageKey = 'votes_${district.identifier}',
-      _voteIdKey = 'lastVoteId_${district.identifier}';
+      _voteIdKey = 'lastVoteId_${district.identifier}',
+      _votersCountKey =
+          'totalVoters_${district.identifier}' // Add this
+          {
+    // Initialize with district's registered voters if available
+    _totalRegisteredVoters = 0;
+  }
 
   Future<void> init() async {
     _box = await Hive.openBox<Vote>(_storageKey);
@@ -35,7 +47,23 @@ class VoteController extends ChangeNotifier {
     final settingsBox = Hive.box<dynamic>('settings');
     _lastVoteId = settingsBox.get(_voteIdKey, defaultValue: 0) as int;
 
-    notifyListeners(); // Notify listeners after initialization
+    // Load saved voters count if exists
+    _totalRegisteredVoters =
+        settingsBox.get(_votersCountKey, defaultValue: _totalRegisteredVoters)
+            as int;
+
+    notifyListeners();
+  }
+
+  // Add this method to update voters count
+  Future<void> updateTotalRegisteredVoters(int newValue) async {
+    _totalRegisteredVoters = newValue;
+
+    // Save to persistent storage
+    final settingsBox = Hive.box<dynamic>('settings');
+    await settingsBox.put(_votersCountKey, newValue);
+
+    notifyListeners();
   }
 
   List<Vote> get allVotes => _box?.values.toList() ?? [];
@@ -116,5 +144,48 @@ class VoteController extends ChangeNotifier {
   Future<void> deleteVote(int index) async {
     await _box?.deleteAt(index);
     notifyListeners();
+  }
+
+  Future<void> setInvalidVotes(int targetCount) async {
+    _saveState = SaveEvent.saving;
+    notifyListeners();
+
+    try {
+      final currentInvalids = allVotes.where((v) => v.isInvalid).toList();
+      final currentCount = currentInvalids.length;
+
+      if (targetCount == currentCount) {
+        _saveState = SaveEvent.success;
+        notifyListeners();
+        return;
+      }
+
+      if (targetCount < currentCount) {
+        await _removeInvalids(currentInvalids, currentCount - targetCount);
+      } else {
+        await _addInvalids(targetCount - currentCount);
+      }
+
+      _saveState = SaveEvent.success;
+    } catch (e) {
+      _saveState = SaveEvent.failure;
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  Future<void> _removeInvalids(List<Vote> invalids, int count) async {
+    final toRemove = invalids.take(count);
+    for (var v in toRemove) {
+      await _box?.delete(v.key);
+    }
+  }
+
+  Future<void> _addInvalids(int count) async {
+    for (int i = 0; i < count; i++) {
+      _lastVoteId++;
+      await _box?.add(Vote(id: _lastVoteId, candidateId: '', isInvalid: true));
+    }
+    await Hive.box('settings').put(_voteIdKey, _lastVoteId);
   }
 }

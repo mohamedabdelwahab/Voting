@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:voting/screens/results_screen.dart';
 import 'package:voting/screens/voting_screen.dart';
 import '../widgets/district_card.dart';
 import '../models/district.dart';
 
 class DistrictSelectionScreen extends StatefulWidget {
-  const DistrictSelectionScreen({super.key});
+  const DistrictSelectionScreen({super.key, required this.showResult});
+  final bool showResult;
 
   @override
   State<DistrictSelectionScreen> createState() =>
@@ -14,14 +16,25 @@ class DistrictSelectionScreen extends StatefulWidget {
 
 class _DistrictSelectionScreenState extends State<DistrictSelectionScreen> {
   final TextEditingController _searchController = TextEditingController();
-  List<District> allDistricts = District.getAllDistricts();
+
+  List<District> allDistricts = [];
   List<District> filteredDistricts = [];
+  bool isLoading = true;
 
   @override
   void initState() {
     super.initState();
-    filteredDistricts = allDistricts;
+    _loadDistricts();
     _searchController.addListener(_filterSearch);
+  }
+
+  Future<void> _loadDistricts() async {
+    final districts = await District.loadAllDistricts(); // ← Future
+    setState(() {
+      allDistricts = districts;
+      filteredDistricts = districts;
+      isLoading = false;
+    });
   }
 
   void _filterSearch() {
@@ -44,28 +57,46 @@ class _DistrictSelectionScreenState extends State<DistrictSelectionScreen> {
           children: [
             _buildHeader(),
             Expanded(
-              child: ListView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: filteredDistricts.length,
-                itemBuilder: (context, index) {
-                  final district = filteredDistricts[index];
-                  return DistrictCard(
-                    district: district,
-                    onSelect: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder:
-                              (_) => Directionality(
-                                textDirection: TextDirection.rtl,
-                                child: VotingScreen(district: district),
-                              ),
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
+              child:
+                  isLoading
+                      ? const Center(child: CircularProgressIndicator())
+                      : ListView.builder(
+                        padding: const EdgeInsets.all(12),
+                        itemCount: filteredDistricts.length,
+                        itemBuilder: (context, index) {
+                          final district = filteredDistricts[index];
+                          return DistrictCard(
+                            showResult: widget.showResult,
+                            district: district,
+                            onShowResult: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => Directionality(
+                                        textDirection: TextDirection.rtl,
+                                        child: ResultsScreen(
+                                          district: district,
+                                        ),
+                                      ),
+                                ),
+                              );
+                            },
+                            onCounting: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder:
+                                      (_) => Directionality(
+                                        textDirection: TextDirection.rtl,
+                                        child: VotingScreen(district: district),
+                                      ),
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      ),
             ),
           ],
         ),
@@ -94,13 +125,12 @@ class _DistrictSelectionScreenState extends State<DistrictSelectionScreen> {
           Row(
             children: [
               IconButton(
-                icon: Icon(Icons.arrow_back),
+                icon: const Icon(Icons.arrow_back),
                 color: Colors.white,
                 onPressed: () {
                   Navigator.pop(context);
                 },
               ),
-              // Spacer(),
               Text(
                 "اختر الدائرة",
                 style: GoogleFonts.ibmPlexSansArabic(
@@ -109,19 +139,18 @@ class _DistrictSelectionScreenState extends State<DistrictSelectionScreen> {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              Spacer(flex: 2),
+              const Spacer(flex: 2),
             ],
           ),
           const SizedBox(height: 16),
           Container(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
+              gradient: const LinearGradient(
                 colors: [
-                  const Color.fromARGB(255, 163, 69, 251),
-                  const Color.fromARGB(255, 80, 118, 252),
+                  Color.fromARGB(255, 163, 69, 251),
+                  Color.fromARGB(255, 80, 118, 252),
                 ],
               ),
-              color: const Color.fromARGB(255, 255, 255, 255),
               borderRadius: BorderRadius.circular(16),
             ),
             child: TextField(
@@ -135,9 +164,9 @@ class _DistrictSelectionScreenState extends State<DistrictSelectionScreen> {
                   fontWeight: FontWeight.w500,
                   color: Color.fromARGB(255, 243, 243, 245),
                 ),
-                prefixIcon: Icon(Icons.search, color: Colors.white),
+                prefixIcon: const Icon(Icons.search, color: Colors.white),
                 border: InputBorder.none,
-                contentPadding: EdgeInsets.symmetric(
+                contentPadding: const EdgeInsets.symmetric(
                   vertical: 14,
                   horizontal: 16,
                 ),

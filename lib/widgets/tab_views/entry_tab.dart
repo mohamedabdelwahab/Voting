@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:voting/vote_controller/vote_controller.dart';
 import 'package:voting/widgets/candidate_card.dart';
+import 'package:voting/widgets/tab_views/confirm_dialog.dart';
+import 'package:voting/widgets/tab_views/toasts.dart';
 
 class EntryTab extends StatelessWidget {
   const EntryTab({super.key, required this.controller});
@@ -22,8 +24,8 @@ class EntryTab extends StatelessWidget {
               itemCount: items.length,
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 0.9,
-                crossAxisSpacing: 10,
+                childAspectRatio: 0.599,
+                crossAxisSpacing: 0,
                 mainAxisSpacing: 10,
               ),
               itemBuilder: (context, index) {
@@ -36,10 +38,26 @@ class EntryTab extends StatelessWidget {
                       votes: controller.candidateVoteCounts[c.id] ?? 0,
                       candidate: c,
                       onAdd: () {
-                        controller.increment(c.id); // Directly increment
+                        controller.increment(c.id);
+                        AppToast.success(
+                          context,
+                          'تم إضافة صوت للمرشح "${c.name}"',
+                        );
                       },
                       onRemove: () {
-                        controller.decrement(c.id); // Directly decrement
+                        ConfirmDialog.show(
+                          context,
+                          message:
+                              'هل انت متأكد من حذف صوت من المرشح "${c.name}" ؟',
+                          confirmText: 'حذف الصوت',
+                          onConfirm: () {
+                            controller.decrement(c.id);
+                            AppToast.error(
+                              context,
+                              'تم حذف صوت من المرشح "${c.name}"',
+                            );
+                          },
+                        );
                       },
                     ),
                   ),
@@ -56,11 +74,21 @@ class EntryTab extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(
                     vertical: 8,
-                    horizontal: 50, // add horizontal padding for nicer look
+                    horizontal: 50,
                   ),
                   backgroundColor: const Color.fromARGB(255, 153, 4, 4),
                 ),
-                onPressed: controller.addInvalid,
+                onPressed: () {
+                  ConfirmDialog.show(
+                    context,
+                    message: "هل انت متأكد من إبطال الصوت ؟",
+                    confirmText: "إبطال صوت",
+                    onConfirm: () {
+                      controller.addInvalid();
+                      AppToast.error(context, 'تم إبطال الصوت');
+                    },
+                  );
+                },
                 child: Text(
                   'إبطال صوت',
                   style: GoogleFonts.ibmPlexSansArabic(

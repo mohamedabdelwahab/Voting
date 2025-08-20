@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:voting/models/candidate.dart';
+import 'package:voting/models/vote_models.dart';
 
 class District {
   final String identifier;
@@ -9,6 +11,8 @@ class District {
   final String icon;
   final List<Candidate> candidates;
 
+  bool hasVotes;
+
   District({
     required this.identifier,
     required this.name,
@@ -16,10 +20,12 @@ class District {
     required this.color,
     required this.icon,
     required this.candidates,
+    this.hasVotes = false,
   });
 
-  static List<District> getAllDistricts() {
-    return [
+  /// تحميل جميع الدوائر مع حالة التصويت
+  static Future<List<District>> loadAllDistricts() async {
+    final districts = [
       District(
         identifier: "1",
         name: "الغربية",
@@ -27,8 +33,8 @@ class District {
         color: Colors.blue,
         icon: "grabia",
         candidates: [
-          Candidate(id: '1', name: 'مجدي البري'),
-          Candidate(id: '2', name: 'الجعبري'),
+          Candidate(id: '1', name: 'مجدي البري', nickName: 'lkdj'),
+          Candidate(id: '2', name: 'الجعبري', nickName: 'lkdj'),
         ],
       ),
       District(
@@ -38,8 +44,8 @@ class District {
         color: Colors.indigo,
         icon: "benisweif",
         candidates: [
-          Candidate(id: '4', name: 'دكتور هشام مجدي'),
-          Candidate(id: '5', name: 'علي فايز الفرجاني'),
+          Candidate(id: '4', name: 'دكتور هشام مجدي', nickName: 'lkdj'),
+          Candidate(id: '5', name: 'علي فايز الفرجاني', nickName: 'lkdj'),
         ],
       ),
       District(
@@ -49,8 +55,8 @@ class District {
         color: Colors.red,
         icon: "new_vallyey",
         candidates: [
-          Candidate(id: '7', name: 'عبدالحكم جبالي'),
-          Candidate(id: '8', name: 'خيري طليب'),
+          Candidate(id: '7', name: 'عبدالحكم جبالي', nickName: 'lkdj'),
+          Candidate(id: '8', name: 'خيري طليب', nickName: 'lkdj'),
         ],
       ),
       District(
@@ -60,8 +66,8 @@ class District {
         color: Colors.orange,
         icon: "luxor",
         candidates: [
-          Candidate(id: '10', name: 'الشيخ الضبعاوي'),
-          Candidate(id: '11', name: 'العمدة محمد يسين'),
+          Candidate(id: '10', name: 'الشيخ الضبعاوي', nickName: 'lkdj'),
+          Candidate(id: '11', name: 'العمدة محمد يسين', nickName: 'lkdj'),
         ],
       ),
       District(
@@ -71,10 +77,18 @@ class District {
         color: Colors.green,
         icon: "ismailia",
         candidates: [
-          Candidate(id: '13', name: 'مجدي زايد'),
-          Candidate(id: '14', name: 'محمد غنام'),
+          Candidate(id: '13', name: 'مجدي زايد', nickName: 'lkdj'),
+          Candidate(id: '14', name: 'محمد غنام', nickName: 'lkdj'),
         ],
       ),
     ];
+
+    // تحميل حالة كل دائرة
+    for (final d in districts) {
+      final box = await Hive.openBox<Vote>('votes_${d.identifier}');
+      d.hasVotes = box.isNotEmpty;
+    }
+
+    return districts;
   }
 }

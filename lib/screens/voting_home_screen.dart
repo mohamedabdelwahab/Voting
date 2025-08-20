@@ -1,11 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:voting/screens/district_selection_screen.dart';
 import 'package:voting/widgets/gradient_text.dart';
+import 'package:voting/widgets/tab_views/confirm_dialog.dart';
+import 'package:voting/widgets/tab_views/toasts.dart';
 import '../widgets/stat_card.dart';
 import '../widgets/banner_slider.dart';
 import '../widgets/header.dart';
 import '../models/slider_data.dart';
+import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:restart_app/restart_app.dart';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class VotingHomeScreen extends StatefulWidget {
   const VotingHomeScreen({super.key});
@@ -22,40 +32,65 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 238, 243, 255),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 24),
-              Header(),
-              const SizedBox(height: 50),
-              _buildMainButtons(),
-              const SizedBox(height: 35),
-              // Inside VotingHomeScreen's build method
-              BannerSlider(
-                sliderData: sliderData,
-                currentBanner: _currentBanner,
-                onBannerChanged: (index, reason) {
-                  setState(() {
-                    _currentBanner = index;
-                  });
+        child: Stack(
+          children: [
+            SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const SizedBox(height: 24),
+                  Header(),
+                  const SizedBox(height: 50),
+                  _buildMainButtons(),
+                  const SizedBox(height: 35),
+                  BannerSlider(
+                    sliderData: sliderData,
+                    currentBanner: _currentBanner,
+                    onBannerChanged: (index, reason) {
+                      setState(() {
+                        _currentBanner = index;
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                  _buildStatsRow(),
+                  const SizedBox(height: 16),
+                  Text(
+                    "تطبيق غير معتمد للمساعدة على فرز أصوات الانتخابات المصرية",
+                    style: GoogleFonts.ibmPlexSansArabic(
+                      color: const Color.fromARGB(255, 122, 122, 122),
+                      fontSize: 10,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+
+            // ✅ Delete Icon
+            Positioned(
+              top: 8,
+              right: 8,
+              child: IconButton(
+                icon: const Icon(Icons.delete, color: Colors.red, size: 28),
+                onPressed: () {
+                  ConfirmDialog.show(
+                    context,
+                    message: 'هل انت متأكد من حذف البانات ؟',
+                    confirmText: 'حذف ',
+                    onConfirm: () async {
+                      await clearAppData();
+                      await restartApp();
+
+                      AppToast.error(context, 'تم حذف البيانات ');
+                    },
+                  );
                 },
               ),
-              const SizedBox(height: 24),
-              _buildStatsRow(),
-              const SizedBox(height: 16),
-              Text(
-                "تطبيق غير معتمد للمساعدة على فرز أصوات الانتخابات المصرية",
-                style: GoogleFonts.ibmPlexSansArabic(
-                  color: const Color.fromARGB(255, 122, 122, 122),
-                  fontSize: 10,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 24),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -96,7 +131,7 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
                       builder:
                           (_) => const Directionality(
                             textDirection: TextDirection.rtl,
-                            child: DistrictSelectionScreen(),
+                            child: DistrictSelectionScreen(showResult: false),
                           ),
                     ),
                   );
@@ -156,7 +191,9 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
                           builder:
                               (_) => const Directionality(
                                 textDirection: TextDirection.rtl,
-                                child: DistrictSelectionScreen(),
+                                child: DistrictSelectionScreen(
+                                  showResult: true,
+                                ),
                               ),
                         ),
                       );
@@ -220,5 +257,18 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
         ),
       ],
     );
+  }
+
+  Future<void> clearAppData() async {
+    // Clear Hive data
+    await Hive.deleteFromDisk(); // Deletes all Hive data
+
+    // Clear Shared Preferences
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.clear(); // Clears Shared Preferences
+  }
+
+  Future<void> restartApp() async {
+    await Restart.restartApp(); // يعمل ريستارت كامل للتطبيق
   }
 }
