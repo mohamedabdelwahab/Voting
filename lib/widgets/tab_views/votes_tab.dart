@@ -53,14 +53,14 @@ class VotesTab extends StatelessWidget {
                 color: isInvalid ? Colors.red : Colors.deepPurple,
               ),
             ),
-            leading: Text(
-              "${vote.id}",
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-              ),
-            ),
+            // leading: Text(
+            //   "${vote.id}",
+            //   style: GoogleFonts.ibmPlexSansArabic(
+            //     fontSize: 14,
+            //     fontWeight: FontWeight.bold,
+            //     color: Colors.black,
+            //   ),
+            // ),
             trailing:
             // Delete button
             IconButton(

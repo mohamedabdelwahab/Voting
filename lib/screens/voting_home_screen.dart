@@ -41,7 +41,7 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
                 children: [
                   const SizedBox(height: 24),
                   Header(),
-                  const SizedBox(height: 50),
+                  const SizedBox(height: 40),
                   _buildMainButtons(),
                   const SizedBox(height: 35),
                   BannerSlider(
@@ -73,18 +73,27 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
             Positioned(
               top: 8,
               right: 8,
-              child: IconButton(
-                icon: const Icon(Icons.delete, color: Colors.red, size: 28),
+              child: TextButton.icon(
+                style: TextButton.styleFrom(
+                  foregroundColor: Colors.red, // text + icon color
+                ),
+                icon: const Icon(Icons.delete_outline, size: 32),
+                label: Text(
+                  'محو السجلات',
+                  style: GoogleFonts.ibmPlexSansArabic(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 16,
+                  ),
+                ),
                 onPressed: () {
                   ConfirmDialog.show(
                     context,
-                    message: 'هل انت متأكد من حذف البانات ؟',
-                    confirmText: 'حذف ',
+                    message: 'هل انت متأكد من حذف البيانات ؟',
+                    confirmText: 'حذف',
                     onConfirm: () async {
                       await clearAppData();
                       await restartApp();
-
-                      AppToast.error(context, 'تم حذف البيانات ');
+                      AppToast.error(context, 'تم حذف البيانات');
                     },
                   );
                 },

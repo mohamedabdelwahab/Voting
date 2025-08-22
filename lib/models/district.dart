@@ -33,8 +33,16 @@ class District {
         color: Colors.blue,
         icon: "grabia",
         candidates: [
-          Candidate(id: '1', name: 'مجدي البري', nickName: 'lkdj'),
-          Candidate(id: '2', name: 'الجعبري', nickName: 'lkdj'),
+          Candidate(
+            id: '1',
+            name: 'مجدي السيد عبدالله البري',
+            nickName: 'مجدي البري',
+          ),
+          Candidate(
+            id: '2',
+            name: 'احمد مصطفي محمد الجعبري',
+            nickName: 'الجعبري',
+          ),
         ],
       ),
       District(
@@ -44,8 +52,16 @@ class District {
         color: Colors.indigo,
         icon: "benisweif",
         candidates: [
-          Candidate(id: '4', name: 'دكتور هشام مجدي', nickName: 'lkdj'),
-          Candidate(id: '5', name: 'علي فايز الفرجاني', nickName: 'lkdj'),
+          Candidate(
+            id: '1',
+            name: 'هشام محمد مجدي محمد عبدالمجيد',
+            nickName: 'دكتور هشام مجدي',
+          ),
+          Candidate(
+            id: '2',
+            name: 'علي فايز بدوي علي',
+            nickName: 'علي فايز الفرجاني',
+          ),
         ],
       ),
       District(
@@ -55,8 +71,12 @@ class District {
         color: Colors.red,
         icon: "new_vallyey",
         candidates: [
-          Candidate(id: '7', name: 'عبدالحكم جبالي', nickName: 'lkdj'),
-          Candidate(id: '8', name: 'خيري طليب', nickName: 'lkdj'),
+          Candidate(
+            id: '1',
+            name: 'عبدالحكم احمد جبالي عيسي',
+            nickName: 'عبدالحكم جبالي',
+          ),
+          Candidate(id: '2', name: 'خيري محمد خضر علي', nickName: 'خيري طليب'),
         ],
       ),
       District(
@@ -66,8 +86,16 @@ class District {
         color: Colors.orange,
         icon: "luxor",
         candidates: [
-          Candidate(id: '10', name: 'الشيخ الضبعاوي', nickName: 'lkdj'),
-          Candidate(id: '11', name: 'العمدة محمد يسين', nickName: 'lkdj'),
+          Candidate(
+            id: '1',
+            name: 'محمد عبدالعليم حسين محمد',
+            nickName: 'الشيخ الضبعاوي',
+          ),
+          Candidate(
+            id: '2',
+            name: 'محمد محمود يسن ابو السعود',
+            nickName: 'العمدة محمد يسين',
+          ),
         ],
       ),
       District(
@@ -77,8 +105,8 @@ class District {
         color: Colors.green,
         icon: "ismailia",
         candidates: [
-          Candidate(id: '13', name: 'مجدي زايد', nickName: 'lkdj'),
-          Candidate(id: '14', name: 'محمد غنام', nickName: 'lkdj'),
+          Candidate(id: '1', name: 'مجدي سعد علي زايد', nickName: 'مجدي زايد'),
+          Candidate(id: '2', name: 'محمد غنام احمد عمر', nickName: 'محمد غنام'),
         ],
       ),
     ];

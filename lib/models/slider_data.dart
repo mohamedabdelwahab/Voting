@@ -6,17 +6,17 @@ const List<Map<String, String>> sliderData = [
   },
   {
     "image": "assets/images/2.png",
-    "title": "دقة النتائج",
-    "subtitle": "تقديم نتائج دقيقة وسريعة.",
+    "title": "سرعة فائقة",
+    "subtitle": "إدخال سريع مع ازرار مختصرة.",
   },
   {
     "image": "assets/images/3.png",
-    "title": "أمان عالي",
-    "subtitle": "حماية كاملة لبياناتك.",
+    "title": "دقة وموثوقية",
+    "subtitle": "نظام فرز دقيق ومحفوظ محليا.",
   },
   {
     "image": "assets/images/4.png",
-    "title": "أمان عالي",
-    "subtitle": "حماية كاملة لبياناتك.",
+    "title": "تقارير شاملة",
+    "subtitle": "احصائيات مفصلة وقابلة للتصدير.",
   },
 ];

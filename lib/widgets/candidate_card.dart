@@ -22,7 +22,7 @@ class CandidateCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(8),
+      margin: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
@@ -40,7 +40,7 @@ class CandidateCard extends StatelessWidget {
         children: [
           // Header (avatar + index only)
           Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -64,24 +64,44 @@ class CandidateCard extends StatelessWidget {
           ),
 
           // Candidate name
-          Text(
-            candidate.name,
-            style: GoogleFonts.ibmPlexSansArabic(
-              fontWeight: FontWeight.w700,
-              fontSize: 18,
-              color: Colors.blue[800],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: SizedBox(
+              height: 40, // enough for 2 lines at fontSize 14
+              child: Text(
+                candidate.name,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.ibmPlexSansArabic(
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Colors.blue[600],
+                  height: 1.3, // line spacing between 2 lines
+                ),
+              ),
             ),
           ),
 
           const SizedBox(height: 4),
 
           // Nickname
-          Text(
-            'شهرته: ${candidate.name}',
-            style: GoogleFonts.ibmPlexSansArabic(
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              color: Colors.blue[600],
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: SizedBox(
+              height: 50, // enough for 2 lines at fontSize 17
+              child: Text(
+                'شهرته: ${candidate.nickName}',
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: GoogleFonts.ibmPlexSansArabic(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
+                  color: Colors.blue[800],
+                  height: 1.3, // controls line spacing
+                ),
+              ),
             ),
           ),
 

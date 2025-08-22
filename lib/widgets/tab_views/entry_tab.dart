@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:voting/vote_controller/vote_controller.dart';
 import 'package:voting/widgets/candidate_card.dart';
@@ -19,15 +20,11 @@ class EntryTab extends StatelessWidget {
       child: Column(
         children: [
           Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.only(top: 8),
+            child: MasonryGridView.count(
+              crossAxisCount: 2, // number of columns
+              mainAxisSpacing: 8,
+              crossAxisSpacing: 8,
               itemCount: items.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.599,
-                crossAxisSpacing: 0,
-                mainAxisSpacing: 10,
-              ),
               itemBuilder: (context, index) {
                 final c = items[index];
                 return AbsorbPointer(

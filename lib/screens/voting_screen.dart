@@ -92,7 +92,7 @@ class _VotingScreenState extends State<VotingScreen>
 
   Widget _buildHeader() {
     return Container(
-      padding: const EdgeInsets.only(top: 10, right: 10, left: 10, bottom: 70),
+      padding: const EdgeInsets.only(top: 8, right: 8, left: 16, bottom: 70),
       width: double.infinity,
       decoration: const BoxDecoration(
         gradient: LinearGradient(
@@ -101,88 +101,78 @@ class _VotingScreenState extends State<VotingScreen>
           end: Alignment.bottomLeft,
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
+          // 👈 back button moved here
           IconButton(
             icon: const Icon(Icons.arrow_back),
             color: Colors.white,
             onPressed: () => Navigator.pop(context),
           ),
-          const SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Row(
+          const SizedBox(width: 4),
+
+          // district image
+          Image.asset(
+            "assets/images/${widget.district.icon}.jpg",
+            height: 70,
+            width: 70,
+          ),
+          const SizedBox(width: 8),
+
+          // name + seats text
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Image.asset(
-                  "assets/images/" + widget.district.icon + ".jpg",
-                  height: 70,
-                  width: 70,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.district.name,
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          fontSize: 23,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                      Text(
-                        "عدد المقاعد (${widget.district.seats})",
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: const Color.fromARGB(255, 243, 243, 245),
-                        ),
-                      ),
-                    ],
+                Text(
+                  widget.district.name,
+                  style: GoogleFonts.ibmPlexSansArabic(
+                    fontSize: 23,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
                   ),
                 ),
-
-                // زر التصدير PDF
-                InkWell(
-                  onTap: () {
-                    var candidatesVots = controller.candidateVoteCounts;
-                    final candidates =
-                        controller.candidates
-                            .map(
-                              (c) => {
-                                "name": c.name,
-                                "nickname": c.nickName,
-                                "votes": candidatesVots[c.id] ?? 0,
-                              },
-                            )
-                            .toList();
-
-                    // Example usage
-                    exportVotesPdf(
-                      totalVoters: controller.totalRegisteredVoters,
-                      votersVoted: controller.allVotes.length,
-                      invalidVotes: controller.invalidVotes,
-                      validVotes:
-                          controller.allVotes.length - controller.invalidVotes,
-                      candidates: candidates,
-                    );
-                  },
-                  child: Image.asset(
-                    "assets/images/export_voting.png",
-                    height: 44,
-                    width: 44,
+                Text(
+                  "عدد المقاعد (${widget.district.seats})",
+                  style: GoogleFonts.ibmPlexSansArabic(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: const Color.fromARGB(255, 243, 243, 245),
                   ),
                 ),
-
-                // const SizedBox(width: 8),
-                // Image.asset(
-                //   "assets/images/edit_voting.png",
-                //   height: 44,
-                //   width: 44,
-                // ),
               ],
+            ),
+          ),
+
+          // export PDF button
+          InkWell(
+            onTap: () {
+              var candidatesVots = controller.candidateVoteCounts;
+              final candidates =
+                  controller.candidates
+                      .map(
+                        (c) => {
+                          "name": c.name,
+                          "nickname": c.nickName,
+                          "votes": candidatesVots[c.id] ?? 0,
+                        },
+                      )
+                      .toList();
+
+              exportVotesPdf(
+                totalVoters: controller.totalRegisteredVoters,
+                votersVoted: controller.allVotes.length,
+                invalidVotes: controller.invalidVotes,
+                validVotes:
+                    controller.allVotes.length - controller.invalidVotes,
+                candidates: candidates,
+              );
+            },
+            child: Image.asset(
+              "assets/images/export_voting.png",
+              height: 44,
+              width: 44,
             ),
           ),
         ],
