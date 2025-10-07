@@ -273,7 +273,7 @@ class _VotingScreenState extends State<VotingScreen>
           ),
           unselectedLabelColor: const Color.fromARGB(255, 69, 69, 69),
           tabs: const [
-            Tab(text: 'إدخال الاصوات'),
+            Tab(text: 'إحصاء الاصوات'),
             Tab(text: 'الأصوات'),
             Tab(text: 'النتائج'),
           ],

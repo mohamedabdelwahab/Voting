@@ -88,7 +88,8 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
                 onPressed: () {
                   ConfirmDialog.show(
                     context,
-                    message: 'هل انت متأكد من حذف البيانات ؟',
+                    message:
+                        ' هل انت متأكد من حذف البيانات ؟للعلم سيتم اغلاق التطبيق بعد حذف البيانات',
                     confirmText: 'حذف',
                     onConfirm: () async {
                       await clearAppData();

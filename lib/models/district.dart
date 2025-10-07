@@ -47,7 +47,7 @@ class District {
       ),
       District(
         identifier: "2",
-        name: "بني سويف",
+        name: "بنى سويف",
         seats: 1,
         color: Colors.indigo,
         icon: "benisweif",
@@ -66,7 +66,7 @@ class District {
       ),
       District(
         identifier: "3",
-        name: "الوادي الجديد",
+        name: "الوادى الجديد",
         seats: 1,
         color: Colors.red,
         icon: "new_vallyey",
@@ -81,7 +81,7 @@ class District {
       ),
       District(
         identifier: "4",
-        name: "الاقصر",
+        name: "الأقصر",
         seats: 1,
         color: Colors.orange,
         icon: "luxor",
@@ -100,7 +100,7 @@ class District {
       ),
       District(
         identifier: "5",
-        name: "الاسماعيلية",
+        name: "الإسماعيلية",
         seats: 1,
         color: Colors.green,
         icon: "ismailia",
