@@ -17,6 +17,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import 'government_selection_screen.dart';
+
 class VotingHomeScreen extends StatefulWidget {
   const VotingHomeScreen({super.key});
 
@@ -141,7 +143,7 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
                       builder:
                           (_) => const Directionality(
                             textDirection: TextDirection.rtl,
-                            child: DistrictSelectionScreen(showResult: false),
+                            child: GovernmentSelectionScreen(showResult: false),
                           ),
                     ),
                   );

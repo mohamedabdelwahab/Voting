@@ -324,29 +324,4 @@ class _VotingScreenState extends State<VotingScreen>
       },
     );
   }
-
-  void showNumberInputSheet({
-    required BuildContext context,
-    required String title,
-    required String hint,
-    required int? initialValue,
-    required Future<void> Function(int?) onSave,
-  }) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-      ),
-      builder: (_) {
-        return NumberInputBottomSheet(
-          title: title,
-          hintText: hint,
-          initialValue: initialValue,
-          onSave: onSave,
-        );
-      },
-    );
-  }
 }

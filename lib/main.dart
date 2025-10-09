@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:voting/constants/app_setting.dart';
 import 'package:voting/models/vote_models.dart';
+import 'package:voting/models/candidate.dart';
+import 'package:voting/models/district.dart';
+import 'package:voting/models/candidate_collection.dart';
+import 'package:voting/models/government.dart';
+import 'package:voting/utils/hive_migration.dart';
+import 'package:voting/models/individual_vote.dart';
+import 'package:voting/models/collection_vote.dart';
 import 'screens/voting_home_screen.dart';
 
 // void main() async {
@@ -13,23 +20,41 @@ import 'screens/voting_home_screen.dart';
 //   runApp(const MyApp());
 // }
 
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized(); // Make sure Flutter is ready
-  await Hive.initFlutter();
+void registerAdapters() {
+  Hive.registerAdapter(GovernmentAdapter());
+  Hive.registerAdapter(DistrictAdapter());
+  Hive.registerAdapter(CandidateAdapter());
+  Hive.registerAdapter(CandidateCollectionAdapter());
   Hive.registerAdapter(VoteAdapter());
+  Hive.registerAdapter(IndividualVoteAdapter());
+  Hive.registerAdapter(CollectionVoteAdapter());
+}
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Hive.initFlutter();
+
+  registerAdapters();
 
   // Initialize app settings
   await AppSettings.init();
 
-  // Check for new build
+  // Check for new build; legacy single 'votes' box may exist
   if (await AppSettings.isNewBuild()) {
-    await Hive.deleteBoxFromDisk(
-      'votes',
-    ); // Delete the votes box for new builds
+    // Best-effort cleanup of old single-box; new scheme uses per-district keys
+    if (await Hive.boxExists('votes')) {
+      await Hive.deleteBoxFromDisk('votes');
+    }
   }
-  await Hive.openBox<dynamic>('settings');
 
-  await Hive.openBox<Vote>('votes'); // Open the votes box
+  // Open common boxes
+  await Hive.openBox<dynamic>('settings');
+  await Hive.openBox<Government>('governments');
+  await Hive.openBox<District>('districts');
+
+  // Run migration before accessing any data
+  await HiveMigrationHelper.migrateOldData();
+
   runApp(MyApp());
 }
 

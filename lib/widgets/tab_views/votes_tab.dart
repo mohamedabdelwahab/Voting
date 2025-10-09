@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:voting/vote_controller/vote_controller.dart';
+import 'package:voting/models/vote_models.dart';
 import 'package:voting/widgets/tab_views/confirm_dialog.dart';
 import 'package:voting/widgets/tab_views/toasts.dart';
 
@@ -12,6 +13,9 @@ class VotesTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final votes = controller.allVotes.reversed.toList();
 
+    // Render a reverse-chronological list of ballots with safe handling
+    // for legacy single-candidate votes, multi-seat selections, and
+    // collection-based votes.
     return ListView.builder(
       padding: const EdgeInsets.all(12),
       itemCount: votes.length,
@@ -46,7 +50,7 @@ class VotesTab extends StatelessWidget {
               vertical: 4,
             ),
             title: Text(
-              isInvalid ? "صوت باطل" : controller.nameFor(vote.candidateId),
+              _titleForVote(controller, vote),
               style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -68,20 +72,18 @@ class VotesTab extends StatelessWidget {
               onPressed: () {
                 ConfirmDialog.show(
                   context,
-                  message:
-                      isInvalid
-                          ? 'هل انت متأكد من حذف صوت باطل ؟'
-                          : 'هل انت متأكد من حذف صوت من المرشح "${controller.nameFor(vote.candidateId)}" ؟',
+                  message: isInvalid
+                      ? 'هل انت متأكد من حذف صوت باطل ؟'
+                      : 'هل انت متأكد من حذف هذا التصويت؟',
                   confirmText: 'حذف الصوت',
                   onConfirm: () async {
                     // Convert UI index → actual index in Hive
                     final realIndex = votes.length - 1 - index;
                     await controller.deleteVote(realIndex);
 
-                    final toastMessage =
-                        isInvalid
-                            ? 'تم حذف صوت باطل'
-                            : 'تم حذف صوت من المرشح "${controller.nameFor(vote.candidateId)}"';
+                    final toastMessage = isInvalid
+                        ? 'تم حذف صوت باطل'
+                        : 'تم حذف التصويت';
 
                     AppToast.error(context, toastMessage);
                   },
@@ -98,4 +100,27 @@ class VotesTab extends StatelessWidget {
       },
     );
   }
+
+/// Build a user-friendly title for a given [Vote] considering legacy,
+/// multi-seat, and collection-based ballots.
+String _titleForVote(VoteController controller, Vote vote) {
+  if (vote.isInvalid) return 'صوت باطل';
+
+  // Multi-seat ballot: join candidate names
+  final multi = vote.selectedCandidateIds;
+  if (multi != null && multi.isNotEmpty) {
+    final names = multi.map((id) => controller.nameFor(id)).join(' + ');
+    return 'تصويت متعدد: $names';
+  }
+
+  // Collection-based ballot: show collection id (or resolve name elsewhere)
+  final col = vote.collectionId;
+  if (col != null && col.isNotEmpty) {
+    return 'قائمة: $col';
+  }
+
+  // Legacy single-candidate ballot
+  final id = vote.candidateId ?? '';
+  return id.isEmpty ? 'صوت' : controller.nameFor(id);
+}
 }
