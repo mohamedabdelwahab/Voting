@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:voting/vote_controller/collection_vote_controller.dart';
 import 'package:voting/models/collection_vote.dart';
+import 'package:voting/features/voting/presentation/viewmodels/collection_voting_viewmodel.dart';
 import 'package:voting/widgets/tab_views/confirm_dialog.dart';
 import 'package:voting/widgets/tab_views/toasts.dart';
 
+/// CollectionVotesTab
+/// Shows recorded ballots and allows deleting an entry.
 class CollectionVotesTab extends StatelessWidget {
-  const CollectionVotesTab({super.key, required this.controller});
-  final CollectionVoteController controller;
+  const CollectionVotesTab({super.key, required this.vm});
+  final CollectionVotingViewModel vm;
 
   @override
   Widget build(BuildContext context) {
-    final votes = controller.allVotes.reversed.toList();
+    final votes = vm.allVotes.reversed.toList();
 
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -45,7 +47,7 @@ class CollectionVotesTab extends StatelessWidget {
               vertical: 4,
             ),
             title: Text(
-              _titleForVote(controller, vote),
+              _titleForVote(vm, vote),
               style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -53,7 +55,8 @@ class CollectionVotesTab extends StatelessWidget {
               ),
             ),
             trailing: IconButton(
-              style: IconButton.styleFrom(padding: const EdgeInsets.all(4)),
+              padding: const EdgeInsets.all(4),
+              iconSize: 28,
               onPressed: () {
                 ConfirmDialog.show(
                   context,
@@ -64,7 +67,7 @@ class CollectionVotesTab extends StatelessWidget {
                   onConfirm: () async {
                     // Convert UI index → actual index in Hive
                     final realIndex = votes.length - 1 - index;
-                    await controller.deleteVote(realIndex);
+                    await vm.deleteVote(realIndex);
                     AppToast.error(
                       context,
                       isInvalid ? 'تم حذف صوت باطل' : 'تم حذف التصويت',
@@ -85,9 +88,9 @@ class CollectionVotesTab extends StatelessWidget {
   }
 }
 
-String _titleForVote(CollectionVoteController controller, CollectionVote vote) {
+String _titleForVote(CollectionVotingViewModel vm, CollectionVote vote) {
   if (vote.isInvalid) return 'صوت باطل';
   final id = vote.collectionId;
-  final name = controller.nameFor(id);
+  final name = vm.nameFor(id);
   return 'قائمة: $name';
 }

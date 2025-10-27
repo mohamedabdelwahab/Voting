@@ -18,6 +18,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'government_selection_screen.dart';
+import 'package:voting/features/voting/presentation/widgets/voting_type_sheet.dart';
+import 'package:voting/features/voting/presentation/screens/collection_voting_screen.dart';
 
 class VotingHomeScreen extends StatefulWidget {
   const VotingHomeScreen({super.key});
@@ -137,14 +139,39 @@ class _VotingHomeScreenState extends State<VotingHomeScreen> {
               color: Colors.transparent,
               child: InkWell(
                 onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder:
-                          (_) => const Directionality(
-                            textDirection: TextDirection.rtl,
-                            child: GovernmentSelectionScreen(showResult: false),
-                          ),
+                  showModalBottomSheet(
+                    context: context,
+                    isScrollControlled: false,
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+                    ),
+                    builder: (ctx) => VotingTypeSheet(
+                      onSelected: (type) {
+                        if (type == VotingType.collection) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: CollectionVotingScreen(),
+                              ),
+                            ),
+                          );
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const Directionality(
+                                textDirection: TextDirection.rtl,
+                                child: GovernmentSelectionScreen(
+                                  showResult: false,
+                                  preselectedType: VotingType.individual,
+                                ),
+                              ),
+                            ),
+                          );
+                        }
+                      },
                     ),
                   );
                 },

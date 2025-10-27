@@ -63,6 +63,16 @@ class CollectionVoteController extends ChangeNotifier {
     _collectionNames = {for (final c in colls) c.id: c.name};
   }
 
+  /// Global mode: app-wide collection voting, not tied to any district/government.
+  /// Uses fixed global storage keys and provided collections for name lookup.
+  CollectionVoteController.global(List<CandidateCollection> collections) {
+    _storageKey = 'col_votes_global';
+    _voteIdKey = 'col_lastVoteId_global';
+    _votersCountKey = 'col_totalVoters_global';
+
+    _collectionNames = {for (final c in collections) c.id: c.name};
+  }
+
   /// Open the underlying box and load persisted counters.
   Future<void> init() async {
     _box = await Hive.openBox<CollectionVote>(_storageKey);

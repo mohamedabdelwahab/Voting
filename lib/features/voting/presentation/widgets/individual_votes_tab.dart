@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:voting/vote_controller/individual_vote_controller.dart';
+import 'package:voting/features/voting/presentation/viewmodels/individual_voting_viewmodel.dart';
 import 'package:voting/widgets/tab_views/confirm_dialog.dart';
 import 'package:voting/widgets/tab_views/toasts.dart';
 
+/// IndividualVotesTab (MVVM)
+/// Shows recorded ballots and allows deleting.
 class IndividualVotesTab extends StatelessWidget {
-  const IndividualVotesTab({super.key, required this.controller});
-  final IndividualVoteController controller;
+  const IndividualVotesTab({super.key, required this.vm});
+  final IndividualVotingViewModel vm;
 
   @override
   Widget build(BuildContext context) {
-    final votes = controller.allVotes.reversed.toList();
+    final votes = vm.allVotes.reversed.toList();
 
     return ListView.builder(
       padding: const EdgeInsets.all(12),
@@ -44,7 +46,7 @@ class IndividualVotesTab extends StatelessWidget {
               vertical: 4,
             ),
             title: Text(
-              _titleForVote(controller, vote.candidateIds, isInvalid),
+              _titleForVote(vm, vote.candidateIds, isInvalid),
               style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
@@ -52,7 +54,8 @@ class IndividualVotesTab extends StatelessWidget {
               ),
             ),
             trailing: IconButton(
-              style: IconButton.styleFrom(padding: const EdgeInsets.all(4)),
+              padding: const EdgeInsets.all(4),
+              iconSize: 28,
               onPressed: () {
                 ConfirmDialog.show(
                   context,
@@ -61,11 +64,12 @@ class IndividualVotesTab extends StatelessWidget {
                       : 'هل انت متأكد من حذف هذا التصويت؟',
                   confirmText: 'حذف الصوت',
                   onConfirm: () async {
-                    // Convert UI index → actual index in Hive
                     final realIndex = votes.length - 1 - index;
-                    await controller.deleteVote(realIndex);
+                    await vm.deleteVote(realIndex);
                     AppToast.error(
-                        context, isInvalid ? 'تم حذف صوت باطل' : 'تم حذف التصويت');
+                      context,
+                      isInvalid ? 'تم حذف صوت باطل' : 'تم حذف التصويت',
+                    );
                   },
                 );
               },
@@ -83,13 +87,13 @@ class IndividualVotesTab extends StatelessWidget {
 }
 
 String _titleForVote(
-  IndividualVoteController controller,
+  IndividualVotingViewModel vm,
   List<String> candidateIds,
   bool isInvalid,
 ) {
   if (isInvalid) return 'صوت باطل';
   if (candidateIds.isNotEmpty) {
-    final names = candidateIds.map((id) => controller.nameFor(id)).join(' + ');
+    final names = candidateIds.map((id) => vm.nameFor(id)).join(' + ');
     if (candidateIds.length == 1) return names;
     return 'تصويت متعدد: $names';
   }
